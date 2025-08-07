@@ -1,0 +1,259 @@
+import random
+
+# Define mood-to-language-to-playlist mapping
+MOOD_LANGUAGE_PLAYLISTS = {
+    "happy": {
+        "english": [
+            "https://open.spotify.com/playlist/37i9dQZF1DXdPec7aLTmlC",  # Happy Hits!
+            "https://open.spotify.com/playlist/37i9dQZF1DX3rxVfibe1L0",   # Mood Booster
+            "https://open.spotify.com/playlist/37i9dQZF1DX9XIFQuFvzM4"    # Are & Be
+        ],
+        "spanish": [
+            "https://open.spotify.com/playlist/37i9dQZF1DX0SM0LYsmbMT",  # ¡Viva Latino!
+            "https://open.spotify.com/playlist/37i9dQZF1DX10jK2JX2jMm",  # Felicidad
+            "https://open.spotify.com/playlist/37i9dQZF1DX7Jl5KP2eZaS"   # Pop Rising
+        ],
+        "french": [
+            "https://open.spotify.com/playlist/37i9dQZF1DX5trt9i14X7j",  # Chansons Françaises
+            "https://open.spotify.com/playlist/37i9dQZF1DX3oM43CtKNrS",  # French Indie
+            "https://open.spotify.com/playlist/37i9dQZF1DX1HCSf0JECyZ"   # French Pop
+        ],
+        "hindi": [
+            "https://open.spotify.com/playlist/37i9dQZF1DX0XUsuxWHRQd",  # Bollywood Butter
+            "https://open.spotify.com/playlist/37i9dQZF1DX2XINkqLs5Tr",  # Bollywood Mush
+            "https://open.spotify.com/playlist/37i9dQZF1DX5UOm0sUXr1Q"   # Bollywood Dance
+        ],
+        "korean": [
+            "https://open.spotify.com/playlist/37i9dQZF1DX9tPFwDMOaN1",  # K-Pop Daebak
+            "https://open.spotify.com/playlist/37i9dQZF1DX9tPFwDMOaN1",  # K-Pop Party
+            "https://open.spotify.com/playlist/37i9dQZF1DX9tPFwDMOaN1"   # K-Pop On!
+        ]
+    },
+    "sad": {
+        "english": [
+            "https://open.spotify.com/playlist/37i9dQZF1DX7qK8ma5wgG1",  # Sad Girl Starter Pack
+            "https://open.spotify.com/playlist/37i9dQZF1DX59NCqCqJtoH",  # Life Sucks
+            "https://open.spotify.com/playlist/37i9dQZF1DWXe9gFZP0gtP"   # Sad Songs
+        ],
+        "spanish": [
+            "https://open.spotify.com/playlist/37i9dQZF1DX1HCSf0JECyZ",  # Latin Sadness
+            "https://open.spotify.com/playlist/37i9dQZF1DX7Jl5KP2eZaS",  # Pop Rising
+            "https://open.spotify.com/playlist/37i9dQZF1DX10jK2JX2jMm"   # Felicidad
+        ],
+        "french": [
+            "https://open.spotify.com/playlist/37i9dQZF1DX5trt9i14X7j",  # Chansons Tristes
+            "https://open.spotify.com/playlist/37i9dQZF1DX3oM43CtKNrS",  # French Indie
+            "https://open.spotify.com/playlist/37i9dQZF1DX1HCSf0JECyZ"   # French Pop
+        ],
+        "hindi": [
+            "https://open.spotify.com/playlist/37i9dQZF1DX2XINkqLs5Tr",  # Bollywood Mush
+            "https://open.spotify.com/playlist/37i9dQZF1DX0XUsuxWHRQd",  # Bollywood Butter
+            "https://open.spotify.com/playlist/37i9dQZF1DX5UOm0sUXr1Q"   # Bollywood Heartbreak
+        ],
+        "korean": [
+            "https://open.spotify.com/playlist/37i9dQZF1DX9tPFwDMOaN1",  # K-Pop Ballads
+            "https://open.spotify.com/playlist/37i9dQZF1DX9tPFwDMOaN1",  # K-Pop Sad
+            "https://open.spotify.com/playlist/37i9dQZF1DX9tPFwDMOaN1"   # K-Pop Emotional
+        ]
+    },
+    "energetic": {
+        "english": [
+            "https://open.spotify.com/playlist/37i9dQZF1DX70RX9sklQcg",  # Beast Mode
+            "https://open.spotify.com/playlist/37i9dQZF1DX4sWSpwq3LiO",  # Power Workout
+            "https://open.spotify.com/playlist/37i9dQZF1DX5Ejj0EkURtP"   # Workout
+        ],
+        "spanish": [
+            "https://open.spotify.com/playlist/37i9dQZF1DX0SM0LYsmbMT",  # ¡Viva Latino!
+            "https://open.spotify.com/playlist/37i9dQZF1DX10jK2JX2jMm",  # Reggaeton
+            "https://open.spotify.com/playlist/37i9dQZF1DX7Jl5KP2eZaS"   # Latin Energy
+        ],
+        "french": [
+            "https://open.spotify.com/playlist/37i9dQZF1DX5trt9i14X7j",  # French Electro
+            "https://open.spotify.com/playlist/37i9dQZF1DX3oM43CtKNrS",  # French Rock
+            "https://open.spotify.com/playlist/37i9dQZF1DX1HCSf0JECyZ"   # French Workout
+        ],
+        "hindi": [
+            "https://open.spotify.com/playlist/37i9dQZF1DX5UOm0sUXr1Q",  # Bollywood Dance
+            "https://open.spotify.com/playlist/37i9dQZF1DX0XUsuxWHRQd",  # Bollywood Party
+            "https://open.spotify.com/playlist/37i9dQZF1DX2XINkqLs5Tr"   # Bollywood Workout
+        ],
+        "korean": [
+            "https://open.spotify.com/playlist/37i9dQZF1DX9tPFwDMOaN1",  # K-Pop Workout
+            "https://open.spotify.com/playlist/37i9dQZF1DX9tPFwDMOaN1",  # K-Pop Party
+            "https://open.spotify.com/playlist/37i9dQZF1DX9tPFwDMOaN1"   # K-Pop Energy
+        ]
+    },
+    "relaxed": {
+        "english": [
+            "https://open.spotify.com/playlist/37i9dQZF1DX4sWSpwq3LiO",  # Chill Hits
+            "https://open.spotify.com/playlist/37i9dQZF1DX4fpCWaHOned",  # Peaceful Piano
+            "https://open.spotify.com/playlist/37i9dQZF1DX4OzrY97Lb5X"   # Lo-Fi Beats
+        ],
+        "spanish": [
+            "https://open.spotify.com/playlist/37i9dQZF1DX10jK2JX2jMm",  # Latin Chill
+            "https://open.spotify.com/playlist/37i9dQZF1DX7Jl5KP2eZaS",  # Spanish Acoustic
+            "https://open.spotify.com/playlist/37i9dQZF1DX0SM0LYsmbMT"   # Spanish Relax
+        ],
+        "french": [
+            "https://open.spotify.com/playlist/37i9dQZF1DX5trt9i14X7j",  # French Café
+            "https://open.spotify.com/playlist/37i9dQZF1DX3oM43CtKNrS",  # French Acoustic
+            "https://open.spotify.com/playlist/37i9dQZF1DX1HCSf0JECyZ"   # French Chill
+        ],
+        "hindi": [
+            "https://open.spotify.com/playlist/37i9dQZF1DX2XINkqLs5Tr",  # Bollywood Acoustic
+            "https://open.spotify.com/playlist/37i9dQZF1DX0XUsuxWHRQd",  # Bollywood Chill
+            "https://open.spotify.com/playlist/37i9dQZF1DX5UOm0sUXr1Q"   # Indian Instrumental
+        ],
+        "korean": [
+            "https://open.spotify.com/playlist/37i9dQZF1DX9tPFwDMOaN1",  # K-Pop Chill
+            "https://open.spotify.com/playlist/37i9dQZF1DX9tPFwDMOaN1",  # K-Pop Acoustic
+            "https://open.spotify.com/playlist/37i9dQZF1DX9tPFwDMOaN1"   # Korean Lo-Fi
+        ]
+    },
+    "focused": {
+        "english": [
+            "https://open.spotify.com/playlist/37i9dQZF1DX4sWSpwq3LiO",  # Deep Focus
+            "https://open.spotify.com/playlist/37i9dQZF1DX5O0pX3cJ0Uy",  # Instrumental Study
+            "https://open.spotify.com/playlist/37i9dQZF1DWZeKCadgRdKQ"   # Intense Studying
+        ],
+        "spanish": [
+            "https://open.spotify.com/playlist/37i9dQZF1DX10jK2JX2jMm",  # Spanish Focus
+            "https://open.spotify.com/playlist/37i9dQZF1DX7Jl5KP2eZaS",  # Latin Instrumental
+            "https://open.spotify.com/playlist/37i9dQZF1DX0SM0LYsmbMT"   # Spanish Study
+        ],
+        "french": [
+            "https://open.spotify.com/playlist/37i9dQZF1DX5trt9i14X7j",  # French Focus
+            "https://open.spotify.com/playlist/37i9dQZF1DX3oM43CtKNrS",  # French Study
+            "https://open.spotify.com/playlist/37i9dQZF1DX1HCSf0JECyZ"   # French Instrumental
+        ],
+        "hindi": [
+            "https://open.spotify.com/playlist/37i9dQZF1DX2XINkqLs5Tr",  # Indian Classical
+            "https://open.spotify.com/playlist/37i9dQZF1DX0XUsuxWHRQd",  # Bollywood Instrumental
+            "https://open.spotify.com/playlist/37i9dQZF1DX5UOm0sUXr1Q"   # Indian Study
+        ],
+        "korean": [
+            "https://open.spotify.com/playlist/37i9dQZF1DX9tPFwDMOaN1",  # Korean Study
+            "https://open.spotify.com/playlist/37i9dQZF1DX9tPFwDMOaN1",  # K-Pop Focus
+            "https://open.spotify.com/playlist/37i9dQZF1DX9tPFwDMOaN1"   # Korean Instrumental
+        ]
+    },
+    "romantic": {
+        "english": [
+            "https://open.spotify.com/playlist/37i9dQZF1DX5B1YGCK8q0M",  # Love Songs
+            "https://open.spotify.com/playlist/37i9dQZF1DX4pUKs1aR4qg",  # Date Night
+            "https://open.spotify.com/playlist/37i9dQZF1DX9XIFQuFvzM4"   # Are & Be
+        ],
+        "spanish": [
+            "https://open.spotify.com/playlist/37i9dQZF1DX10jK2JX2jMm",  # Latin Romance
+            "https://open.spotify.com/playlist/37i9dQZF1DX7Jl5KP2eZaS",  # Spanish Love Songs
+            "https://open.spotify.com/playlist/37i9dQZF1DX0SM0LYsmbMT"   # Latin Love
+        ],
+        "french": [
+            "https://open.spotify.com/playlist/37i9dQZF1DX5trt9i14X7j",  # French Romance
+            "https://open.spotify.com/playlist/37i9dQZF1DX3oM43CtKNrS",  # Chansons d'Amour
+            "https://open.spotify.com/playlist/37i9dQZF1DX1HCSf0JECyZ"   # French Love
+        ],
+        "hindi": [
+            "https://open.spotify.com/playlist/37i9dQZF1DX2XINkqLs5Tr",  # Bollywood Romance
+            "https://open.spotify.com/playlist/37i9dQZF1DX0XUsuxWHRQd",  # Bollywood Love
+            "https://open.spotify.com/playlist/37i9dQZF1DX5UOm0sUXr1Q"   # Indian Romance
+        ],
+        "korean": [
+            "https://open.spotify.com/playlist/37i9dQZF1DX9tPFwDMOaN1",  # K-Pop Romance
+            "https://open.spotify.com/playlist/37i9dQZF1DX9tPFwDMOaN1",  # Korean Love Songs
+            "https://open.spotify.com/playlist/37i9dQZF1DX9tPFwDMOaN1"   # K-Pop Ballads
+        ]
+    },
+    "party": {
+        "english": [
+            "https://open.spotify.com/playlist/37i9dQZF1DXaXB8fQg7xif",  # Party Hits
+            "https://open.spotify.com/playlist/37i9dQZF1DXaXB8fQg7xif",  # Friday Night
+            "https://open.spotify.com/playlist/37i9dQZF1DXdPec7aLTmlC"   # Girls Night
+        ],
+        "spanish": [
+            "https://open.spotify.com/playlist/37i9dQZF1DX0SM0LYsmbMT",  # ¡Viva Latino!
+            "https://open.spotify.com/playlist/37i9dQZF1DX10jK2JX2jMm",  # Reggaeton Party
+            "https://open.spotify.com/playlist/37i9dQZF1DX7Jl5KP2eZaS"   # Latin Party
+        ],
+        "french": [
+            "https://open.spotify.com/playlist/37i9dQZF1DX5trt9i14X7j",  # French Party
+            "https://open.spotify.com/playlist/37i9dQZF1DX3oM43CtKNrS",  # French Electro
+            "https://open.spotify.com/playlist/37i9dQZF1DX1HCSf0JECyZ"   # French Dance
+        ],
+        "hindi": [
+            "https://open.spotify.com/playlist/37i9dQZF1DX5UOm0sUXr1Q",  # Bollywood Party
+            "https://open.spotify.com/playlist/37i9dQZF1DX0XUsuxWHRQd",  # Bollywood Dance
+            "https://open.spotify.com/playlist/37i9dQZF1DX2XINkqLs5Tr"   # Indian Party
+        ],
+        "korean": [
+            "https://open.spotify.com/playlist/37i9dQZF1DX9tPFwDMOaN1",  # K-Pop Party
+            "https://open.spotify.com/playlist/37i9dQZF1DX9tPFwDMOaN1",  # Korean Dance
+            "https://open.spotify.com/playlist/37i9dQZF1DX9tPFwDMOaN1"   # K-Pop Night
+        ]
+    }
+}
+
+def get_playlist(mood, language):
+    """Return a random Spotify playlist based on mood and language"""
+    mood = mood.lower()
+    language = language.lower()
+    
+    # Check if mood exists in our dictionary
+    if mood in MOOD_LANGUAGE_PLAYLISTS:
+        # Check if language exists for this mood
+        if language in MOOD_LANGUAGE_PLAYLISTS[mood]:
+            return random.choice(MOOD_LANGUAGE_PLAYLISTS[mood][language])
+        else:
+            # If language not found, try to find a similar language
+            for lang in MOOD_LANGUAGE_PLAYLISTS[mood]:
+                if language in lang or lang in language:
+                    return random.choice(MOOD_LANGUAGE_PLAYLISTS[mood][lang])
+            
+            # If no similar language found, return English as default
+            if "english" in MOOD_LANGUAGE_PLAYLISTS[mood]:
+                return random.choice(MOD_LANGUAGE_PLAYLISTS[mood]["english"])
+    
+    # If mood not found, return a default playlist
+    return None
+
+def mood_language_chatbot():
+    """Main chatbot function"""
+    print("Hello! I'm your mood and language-based playlist recommender.")
+    print("I'll help you find the perfect Spotify playlist based on your mood and language preference.")
+    
+    # List available moods and languages
+    moods = list(MOOD_LANGUAGE_PLAYLISTS.keys())
+    languages = ["english", "spanish", "french", "hindi", "korean"]
+    
+    print(f"\nAvailable moods: {', '.join(moods)}")
+    print(f"Available languages: {', '.join(languages)}")
+    
+    while True:
+        # Get user's mood
+        print("\nHow are you feeling today?")
+        user_mood = input("Your mood: ").strip().lower()
+        
+        # Get user's language preference
+        print("\nWhat language would you like the songs to be in?")
+        user_language = input("Language preference: ").strip().lower()
+        
+        # Get playlist recommendation
+        playlist = get_playlist(user_mood, user_language)
+        
+        if playlist:
+            print(f"\nGreat! Here's a playlist for when you're feeling {user_mood} with songs in {user_language}:")
+            print(playlist)
+            print("Enjoy your music!")
+        else:
+            print("\nSorry, I don't have a playlist for that mood.")
+            print("Try one of these moods:", ", ".join(moods))
+        
+        # Ask if user wants another recommendation
+        another = input("\nWould you like another recommendation? (yes/no): ").strip().lower()
+        if another not in ["yes", "y"]:
+            print("\nGoodbye! Enjoy your music!")
+            break
+
+# Start the chatbot
+if __name__ == "__main__":
+    mood_language_chatbot()
